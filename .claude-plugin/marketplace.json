@@ -1,0 +1,14 @@
+{
+  "name": "readability",
+  "owner": {
+    "name": "Yuting"
+  },
+  "description": "The readability plugin: rules, checks and skills for readable guide pages, specs and code.",
+  "plugins": [
+    {
+      "name": "readability",
+      "description": "Rules, checks and skills that keep a repository's guide pages, specs and code readable for a newcomer.",
+      "source": "./"
+    }
+  ]
+}

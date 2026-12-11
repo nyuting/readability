@@ -1,0 +1,9 @@
+{
+  "name": "readability",
+  "version": "0.1.0",
+  "description": "Rules, checks and skills that keep a repository's guide pages, specs and code readable for a newcomer.",
+  "author": { "name": "Yuting" },
+  "homepage": "https://github.com/nyuting/readability",
+  "repository": "https://github.com/nyuting/readability",
+  "license": "MIT"
+}

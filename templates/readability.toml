@@ -1,0 +1,42 @@
+# The readability checkers' configuration. In a Python repo this table goes in pyproject.toml
+# as [tool.readability.code]; elsewhere, this file sits at the repo root as readability.toml.
+#
+# Run the checkers from the repo, with no install:
+#   uvx --from git+https://github.com/nyuting/readability readability-text
+#   uvx --from git+https://github.com/nyuting/readability readability-code
+#
+# With no configuration, readability-text checks every Markdown link and anchor, and Markdown
+# and Python files for control characters; readability-code checks comments and module length. Everything below is optional.
+
+[code]
+# The optional checks to turn on; `readability-code --help` describes each.
+checks = []  # "toml-config", "package-layout", "constants", "unit-suffix", "broadcast", "no-io", "errstate", "page-named"
+# package = "src/mypkg"          # the import package; every check but toml-config needs it
+
+# module-length: the folders it reads (default: every tracked module outside tests/), and limits.
+# length-paths = ["src", "scripts"]
+# warn-lines = 500
+# max-lines = 800
+
+# package-layout: what the import package may hold.
+# allowed-suffixes = [".py", ".pyi", ".typed", ".json", ".toml"]
+
+# [code.constants]
+# module = "src/mypkg/constants.py"   # names read from its __all__
+# import-from = "mypkg.constants"
+# literals = [
+#   { value = 299792458.0, name = "SPEED_OF_LIGHT_MPS" },
+#   { value = 3e8, name = "SPEED_OF_LIGHT_MPS", note = "this approximation is 0.07% high" },
+# ]
+
+# [code.unit-suffix]                   # adds to the built-in tables
+# bare-names = { dose = "dose_gy" }
+# suffixes = ["_gy"]
+
+# [code.no-io]
+# allowed = ["src/mypkg/cli.py", "src/mypkg/runner"]   # files, or packages and all below
+
+# [code.page-named]
+# pattern = 'docs/guide/\d\d-[\w-]+\.md'
+# [code.page-named.planned]           # guide page planned -> modules still waiting for it
+# "07 filters" = ["filters", "tracking/gates"]
